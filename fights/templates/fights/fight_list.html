@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Fights</h1>
+<a href="{% url 'fights:fight_create' %}" class="btn btn-success mb-3">Add Fight</a>
+<ul class="list-group">
+  {% for fight in fights %}
+    <li class="list-group-item">
+      <a href="{% url 'fights:fight_detail' fight.pk %}">{{ fight }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No fights yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

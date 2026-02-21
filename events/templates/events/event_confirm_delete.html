@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Confirm Delete</h1>
+
+<div class="alert alert-warning">
+    <strong>Warning:</strong> You are about to delete the event:
+    <br><br>
+    <strong>{{ object.name }}</strong><br>
+    Date: {{ object.date }}<br>
+    Location: {{ object.location }}<br>
+    Venue: {{ object.venue }}
+    <br><br>
+    This action cannot be undone.
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'events:event_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

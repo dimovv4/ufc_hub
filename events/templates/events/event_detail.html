@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ event.name }}</h1>
+<p>Date: {{ event.date }}</p>
+<p>Location: {{ event.location }}</p>
+<p>Venue: {{ event.venue }}</p>
+<p>PPV: {{ event.is_ppv|yesno:"Yes,No" }}</p>
+
+<h2>Fights</h2>
+<ul>
+  {% for fight in event.fights.all %}
+    <li><a href="{% url 'fights:fight_detail' fight.pk %}">{{ fight }}</a></li>
+  {% empty %}
+    <li>No fights scheduled.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'events:event_update' event.pk %}" class="btn btn-primary">Edit</a>
+<a href="{% url 'events:event_delete' event.pk %}" class="btn btn-danger">Delete</a>
+{% endblock %}
