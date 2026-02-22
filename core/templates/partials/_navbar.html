@@ -1,11 +1,13 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg">
   <div class="container-fluid">
-    <a class="navbar-brand" href="{% url 'core:home' %}">UFC Hub</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <a class="navbar-brand" href="{% url 'core:home' %}">UFC HUB</a>
+
+    <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto">
+      <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="{% url 'fighters:fighter_list' %}">Fighters</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'events:event_list' %}">Events</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'fights:fight_list' %}">Fights</a></li>

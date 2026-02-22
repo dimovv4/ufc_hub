@@ -1,22 +1,36 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>{{ fight }}</h1>
-<p>Event: <a href="{% url 'events:event_detail' fight.event.pk %}">{{ fight.event.name }}</a></p>
-<p>Weight Class: {{ fight.weight_class }}</p>
-<p>Title Fight: {{ fight.is_title_fight|yesno:"Yes,No" }}</p>
-<p>Method: {{ fight.method }}</p>
-<p>Round: {{ fight.round_ended }}</p>
-<p>Time: {{ fight.time_ended }}</p>
-<p>Summary: {{ fight.result_summary }}</p>
+<div class="card p-4 mb-4">
+    <h1 class="mb-3">{{ fight }}</h1>
 
-<h2>Participants</h2>
-<ul>
-  {% for fp in fight.fightparticipation_set.all %}
-    <li>
-      {{ fp.fighter }} ({{ fp.corner }}) – 
-      {% if fp.is_winner %}Winner{% else %}Loser{% endif %}
+    <p><strong>Event:</strong> {{ fight.event }}</p>
+    <p><strong>Method:</strong> {{ fight.method|default:"N/A" }}</p>
+    <p><strong>Round:</strong> {{ fight.round|default:"N/A" }}</p>
+    <p><strong>Time:</strong> {{ fight.time|default:"N/A" }}</p>
+    <p><strong>Summary:</strong> {{ fight.summary|default:"N/A" }}</p>
+
+    <div class="mt-3 d-flex gap-2">
+        <a href="{% url 'fights:fight_update' fight.pk %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'fights:fight_delete' fight.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+<h2 class="section-title">Participants</h2>
+<ul class="list-group">
+  {% for participation in fight.fightparticipation_set.all %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>
+        {{ participation.fighter }} ({{ participation.corner }})
+        {% if participation.is_winner %}
+          — <strong>Winner</strong>
+        {% else %}
+          — <span class="text-muted">Loser</span>
+        {% endif %}
+      </span>
     </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No participants recorded.</li>
   {% endfor %}
 </ul>
 {% endblock %}

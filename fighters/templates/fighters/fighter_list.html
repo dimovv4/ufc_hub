@@ -1,33 +1,26 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Fighters</h1>
-<a href="{% url 'fighters:fighter_create' %}" class="btn btn-success mb-3">Add Fighter</a>
-<table class="table table-striped">
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Country</th>
-      <th>Weight Class</th>
-      <th>Record</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for fighter in fighters %}
-      <tr>
-        <td><a href="{% url 'fighters:fighter_detail' fighter.pk %}">{{ fighter }}</a></td>
-        <td>{{ fighter.country }}</td>
-        <td>{{ fighter.weight_class }}</td>
-        <td>{{ fighter.record }}</td>
-        <td>
-          <a href="{% url 'fighters:fighter_update' fighter.pk %}" class="btn btn-sm btn-primary">Edit</a>
-          <a href="{% url 'fighters:fighter_delete' fighter.pk %}" class="btn btn-sm btn-danger">Delete</a>
-        </td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="5">No fighters yet.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
+<h1 class="mb-4">Fighters</h1>
+
+<a href="{% url 'fighters:fighter_create' %}" class="btn btn-primary mb-3">Add Fighter</a>
+
+<div class="row g-3">
+  {% for fighter in fighters %}
+    <div class="col-md-4">
+      <div class="card p-3 h-100 d-flex flex-column">
+        <h5 class="fw-bold">{{ fighter }}</h5>
+        <p class="text-muted mb-1">{{ fighter.weight_class }}</p>
+        <p class="mb-2">Record: <strong>{{ fighter.record }}</strong></p>
+
+        <div class="d-flex gap-2 mt-auto">
+          <a href="{% url 'fighters:fighter_detail' fighter.pk %}" class="btn btn-primary w-100">View</a>
+          <a href="{% url 'fighters:fighter_update' fighter.pk %}" class="btn btn-secondary w-100">Edit</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No fighters yet.</p>
+  {% endfor %}
+</div>
 {% endblock %}

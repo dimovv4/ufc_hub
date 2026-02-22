@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Confirm Delete</h1>
-<p>Are you sure you want to delete fighter "{{ object }}"?</p>
-<form method="post">
-  {% csrf_token %}
-  <button type="submit" class="btn btn-danger">Yes, delete</button>
-  <a href="{% url 'fighters:fighter_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
-</form>
+<div class="card p-4">
+    <h1 class="mb-3">Delete Fighter</h1>
+    <p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+
+    <form method="post" class="mt-3 d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'fighters:fighter_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
 {% endblock %}

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="text-center">
-  <h1 class="display-4">404 – Fight Not Found</h1>
-  <p>The page you’re looking for tapped out.</p>
-  <a href="{% url 'core:home' %}" class="btn btn-primary mt-3">Back to Home</a>
+<div class="card p-4 text-center">
+    <h1 class="mb-3">404</h1>
+    <p class="text-muted mb-3">The page you’re looking for doesn’t exist.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-primary">Back to home</a>
 </div>
 {% endblock %}

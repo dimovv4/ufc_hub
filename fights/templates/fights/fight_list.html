@@ -1,15 +1,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Fights</h1>
-<a href="{% url 'fights:fight_create' %}" class="btn btn-success mb-3">Add Fight</a>
+<h1 class="mb-4">Fights</h1>
+
+<a href="{% url 'fights:fight_create' %}" class="btn btn-primary mb-3">Add Fight</a>
+
 <ul class="list-group">
   {% for fight in fights %}
-    <li class="list-group-item">
-      <a href="{% url 'fights:fight_detail' fight.pk %}">{{ fight }}</a>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ fight }}</span>
+      <div class="d-flex gap-2">
+        <a href="{% url 'fights:fight_detail' fight.pk %}" class="btn btn-sm btn-primary">View</a>
+        <a href="{% url 'fights:fight_update' fight.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+      </div>
     </li>
   {% empty %}
-    <li class="list-group-item">No fights yet.</li>
+    <li class="list-group-item text-muted">No fights yet.</li>
   {% endfor %}
 </ul>
 {% endblock %}
