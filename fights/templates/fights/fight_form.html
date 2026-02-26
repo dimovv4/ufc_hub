@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4">
+    <h1 class="mb-3">
+        {% if form.instance.pk %}Edit Fight{% else %}Add Fight{% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-2">
+            {% if form.instance.pk %}Save{% else %}Create{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

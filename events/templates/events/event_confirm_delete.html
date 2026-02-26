@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4">
+    <h1 class="mb-3">Delete Event</h1>
+    <p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+
+    <form method="post" class="mt-3 d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'events:event_detail' object.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

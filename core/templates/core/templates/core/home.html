@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load fighter_extras %}
+
+{% block content %}
+
+<h1 class="mb-3">UFC Hub</h1>
+
+<div class="p-4 mb-4 card">
+    <h2 class="section-title">Overview</h2>
+    <p class="mb-0 text-muted">
+        Browse fighters, events, and fights in a clean, UFC-inspired interface.
+    </p>
+</div>
+
+<h2 class="section-title">Top Fighters</h2>
+<div class="row g-3 mb-4">
+  {% for fighter in top_fighters %}
+    <div class="col-md-3">
+      <div class="card p-3 h-100 d-flex flex-column">
+        <h5 class="fw-bold">{{ fighter }}</h5>
+        <p class="text-muted mb-1">{{ fighter.weight_class }}</p>
+        <p class="mb-2">Record: <strong>{{ fighter.record }}</strong></p>
+        <a href="{% url 'fighters:fighter_detail' fighter.pk %}" class="btn btn-primary mt-auto w-100">View</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No fighters yet.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Upcoming Events</h2>
+<ul class="list-group mb-4">
+  {% for event in upcoming_events %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ event.name }} — {{ event.date }}</span>
+      <a href="{% url 'events:event_detail' event.pk %}" class="btn btn-sm btn-primary">View</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No events yet.</li>
+  {% endfor %}
+</ul>
+
+<h2 class="section-title">Recent Fights</h2>
+<ul class="list-group">
+  {% for fight in recent_fights %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ fight }}</span>
+      <a href="{% url 'fights:fight_detail' fight.pk %}" class="btn btn-sm btn-primary">View</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No fights yet.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

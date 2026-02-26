@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4">
+    <h1 class="mb-3">{{ fighter }}</h1>
+
+    <p><strong>Nickname:</strong> {{ fighter.nickname|default:"N/A" }}</p>
+    <p><strong>Country:</strong> {{ fighter.country }}</p>
+    <p><strong>Stance:</strong> {{ fighter.stance }}</p>
+    <p><strong>Height:</strong> {{ fighter.height_cm }} cm</p>
+    <p><strong>Reach:</strong> {{ fighter.reach_cm }} cm</p>
+    <p><strong>Weight class:</strong> {{ fighter.weight_class }}</p>
+    <p><strong>Record:</strong> {{ fighter.record }}</p>
+
+    <div class="mt-3 d-flex gap-2">
+        <a href="{% url 'fighters:fighter_update' fighter.pk %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'fighters:fighter_delete' fighter.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+{% endblock %}
